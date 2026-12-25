@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — To-Do List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <h1>TaskFlow</h1>
+        <p class="subtitle">Organize daily tasks, priorities, and deadlines</p>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="btn btn-ghost" type="button" aria-label="Toggle dark mode">
+          Dark Mode
+        </button>
+        <button id="clearCompletedBtn" class="btn btn-danger-ghost" type="button">
+          Clear Completed
+        </button>
+      </div>
+    </header>
+
+    <section class="stats-grid" aria-label="Task summary">
+      <div class="stat-card">
+        <span class="stat-label">Total</span>
+        <strong id="totalCount" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Pending</span>
+        <strong id="pendingCount" class="stat-value pending">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Completed</span>
+        <strong id="completedCount" class="stat-value completed">0</strong>
+      </div>
+    </section>
+
+    <form id="taskForm" class="task-form" novalidate>
+      <div class="form-row main-row">
+        <div class="field grow">
+          <label for="taskInput">Task Title *</label>
+          <input
+            id="taskInput"
+            type="text"
+            placeholder="e.g., Revise OOP notes or push GitHub commit"
+            maxlength="120"
+            required
+          />
+          <small id="formError" class="error-text" role="alert"></small>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Task</button>
+      </div>
+
+      <div class="form-row meta-row">
+        <div class="field">
+          <label for="categoryInput">Category</label>
+          <select id="categoryInput">
+            <option value="Study">Study</option>
+            <option value="Work">Work</option>
+            <option value="Personal">Personal</option>
+            <option value="Fitness">Fitness</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="priorityInput">Priority</label>
+          <select id="priorityInput">
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="dueDateInput">Due Date</label>
+          <input id="dueDateInput" type="date" />
+        </div>
+      </div>
+    </form>
+
+    <section class="toolbar" aria-label="Search and filter tasks">
+      <input
+        id="searchInput"
+        type="search"
+        class="search-input"
+        placeholder="Search tasks..."
+        aria-label="Search tasks"
+      />
+
+      <div class="filters">
+        <select id="statusFilter" aria-label="Filter by status">
+          <option value="all">All Status</option>
+          <option value="pending">Pending</option>
+          <option value="completed">Completed</option>
+        </select>
+
+        <select id="categoryFilter" aria-label="Filter by category">
+          <option value="all">All Categories</option>
+          <option value="Study">Study</option>
+          <option value="Work">Work</option>
+          <option value="Personal">Personal</option>
+          <option value="Fitness">Fitness</option>
+        </select>
+
+        <select id="priorityFilter" aria-label="Filter by priority">
+          <option value="all">All Priorities</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+      </div>
+    </section>
+
+    <main>
+      <ul id="taskList" class="task-list"></ul>
+      <p id="emptyState" class="empty-state" hidden>
+        No tasks match your current filters. Add a task above to get started.
+      </p>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

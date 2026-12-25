@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aryan Vishwakarma | Frontend Developer</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo">Aryan<span>.dev</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Home / Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-content">
+      <p class="greeting">Hello, I'm</p>
+      <h1>Aryan Vishwakarma</h1>
+      <h2>Computer Science &amp; Engineering Undergraduate</h2>
+      <p class="hero-desc">
+        Frontend developer building clean, responsive web interfaces with HTML, CSS, and JavaScript.
+      </p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <div class="about-card">
+        <p>
+          I am a 2nd-year Computer Science and Engineering undergraduate at Baderia Global Institute of
+          Engineering and Management (7.60 CGPA, no backlogs, 1st-year academic scholarship recipient).
+          I enjoy building responsive websites and strengthening my fundamentals in web development, C, Java, and DSA.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-card">HTML5</div>
+        <div class="skill-card">CSS3 &amp; Flexbox</div>
+        <div class="skill-card">JavaScript (ES6)</div>
+        <div class="skill-card">Responsive Design</div>
+        <div class="skill-card">Git &amp; GitHub</div>
+        <div class="skill-card">C, Java &amp; DSA</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="section">
+    <div class="container">
+      <h2 class="section-title">Projects</h2>
+      <div class="projects-grid">
+
+        <article class="project-card">
+          <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80" alt="Personal Portfolio" />
+          <div class="project-body">
+            <h3>Personal Portfolio (CodSoft Task 1)</h3>
+            <p>Responsive portfolio website with smooth scrolling, mobile menu, downloadable resume, and form validation.</p>
+            <div class="project-links">
+              <a href="https://github.com/Aryanvis05/CODSOFT_TASKSNO" target="_blank" rel="noopener">GitHub</a>
+              <a href="#home">Live Section</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=800&q=80" alt="Frontend UI Mini-Projects" />
+          <div class="project-body">
+            <h3>Frontend UI Mini-Projects</h3>
+            <p>Layouts and cards crafted with HTML and CSS Flexbox, frosted-glass styling, and hover transitions.</p>
+            <div class="project-links">
+              <a href="https://github.com/Aryanvis05" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80" alt="Core CS & Coding Practice" />
+          <div class="project-body">
+            <h3>Core CS &amp; Problem Solving</h3>
+            <p>Academic and hackathon practice covering C, Java, OOP concepts, and collaborative team builds.</p>
+            <div class="project-links">
+              <a href="https://github.com/Aryanvis05" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Resume Section -->
+  <section id="resume" class="section section-alt">
+    <div class="container resume-box">
+      <h2 class="section-title">Resume</h2>
+      <p>Download my resume PDF for education, skills, projects, and academic details.</p>
+      <a href="resume.pdf" download="Aryan_Vishwakarma_Resume.pdf" class="btn btn-primary">Download Resume (PDF)</a>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section">
+    <div class="container">
+      <h2 class="section-title">Contact Me</h2>
+      <form id="contactForm" class="contact-form" novalidate>
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Enter your name" />
+          <small class="error" id="nameError"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="Enter your email" />
+          <small class="error" id="emailError"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="4" placeholder="Write your message..."></textarea>
+          <small class="error" id="messageError"></small>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Send Message</button>
+        <p id="formSuccess" class="success-msg"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Aryan Vishwakarma. CodSoft Frontend Development Internship.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
